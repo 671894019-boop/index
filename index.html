@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="บริการจองล่องแพเขื่อนแม่สรวย เชียงราย บรรยากาศดี อาหารอร่อย ราคาเป็นกันเอง">
+    <title>พาเพลินแพเปียกลำน้ำแม่สรวย - สัมผัสธรรมชาติเชียงราย</title>
+    
+    <!-- Google Fonts: Prompt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Flatpickr (Calendar Library) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://npmcdn.com/flatpickr/dist/l10n/th.js"></script>
+
+    <!-- Custom Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                    },
+                    colors: {
+                        'brand-orange': '#F97316',
+                        'brand-dark': '#C2410C',
+                        'deep-green': '#3B5249',
+                        'sand': '#FFF7ED',
+                        'accent': '#EA580C',
+                        'line-green': '#06C755', // Line App Color
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Custom Animations */
+        .fade-in-up {
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Form Focus Ring Customization */
+        .form-input:focus {
+            box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.3);
+        }
+
+        /* Glassmorphism for Navbar */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        /* Loading Spinner Animation */
+        .loader {
+            border: 3px solid #f3f3f3;
+            border-radius: 50%;
+            border-top: 3px solid #F97316;
+            width: 24px;
+            height: 24px;
+            -webkit-animation: spin 1s linear infinite;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* --- Custom iOS Style Calendar (Flatpickr Overrides) --- */
+        .flatpickr-calendar {
+            border-radius: 16px !important;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15) !important;
+            border: 1px solid #f3f4f6 !important;
+            font-family: 'Prompt', sans-serif !important;
+            padding: 12px !important;
+            z-index: 9999 !important;
+            width: 340px !important;
+            max-width: 95vw !important;
+        }
+        .flatpickr-months .flatpickr-month {
+            background: transparent !important;
+            color: #1f2937 !important;
+            fill: #1f2937 !important;
+            height: 55px !important;
+            padding-top: 10px !important;
+        }
+        .flatpickr-current-month .flatpickr-monthDropdown-months, 
+        .flatpickr-current-month input.cur-year {
+            font-weight: 700 !important;
+            font-size: 1.05rem !important;
+            color: #1f2937 !important;
+        }
+        .flatpickr-weekdays {
+            background: transparent !important;
+            height: 32px !important;
+            margin-top: 5px !important;
+            margin-bottom: 5px !important;
+        }
+        span.flatpickr-weekday {
+            color: #4b5563 !important;
+            font-weight: 600 !important;
+            font-size: 0.85rem !important;
+        }
+        span.flatpickr-weekday:nth-child(1) {
+             color: #ef4444 !important;
+        }
+        
+        .flatpickr-day {
+            border-radius: 50% !important;
+            border: none !important;
+            font-weight: 400 !important;
+            color: #374151 !important;
+            height: 38px !important;
+            line-height: 38px !important;
+            margin-top: 2px !important;
+            font-size: 0.9rem !important;
+            max-width: 38px !important;
+        }
+        .flatpickr-day.selected, 
+        .flatpickr-day.startRange, 
+        .flatpickr-day.endRange, 
+        .flatpickr-day.selected.inRange, 
+        .flatpickr-day.startRange.inRange, 
+        .flatpickr-day.endRange.inRange, 
+        .flatpickr-day.selected:focus, 
+        .flatpickr-day.startRange:focus, 
+        .flatpickr-day.endRange:focus, 
+        .flatpickr-day.selected:hover, 
+        .flatpickr-day.startRange:hover, 
+        .flatpickr-day.endRange:hover, 
+        .flatpickr-day.selected.prevMonthDay, 
+        .flatpickr-day.startRange.prevMonthDay, 
+        .flatpickr-day.endRange.prevMonthDay, 
+        .flatpickr-day.selected.nextMonthDay, 
+        .flatpickr-day.startRange.nextMonthDay, 
+        .flatpickr-day.endRange.nextMonthDay {
+            background: #F97316 !important;
+            border-color: #F97316 !important;
+            color: white !important;
+            box-shadow: 0 3px 5px -1px rgba(249, 115, 22, 0.4);
+        }
+        .flatpickr-day.today {
+            border-color: transparent !important;
+            background-color: #f3f4f6 !important;
+            font-weight: bold !important;
+        }
+        .flatpickr-day.today:after {
+            content: '';
+            position: absolute;
+            bottom: 3px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 4px;
+            background-color: #F97316;
+            border-radius: 50%;
+        }
+        .flatpickr-day:hover {
+            background: #fff7ed !important;
+        }
+        .flatpickr-calendar.arrowTop:before, .flatpickr-calendar.arrowTop:after {
+            border-bottom-color: white !important;
+        }
+        .dayContainer {
+            width: 100% !important;
+            min-width: 100% !important;
+            max-width: 100% !important;
+            display: flex !important;
+            justify-content: space-around !important;
+            padding: 0 5px !important;
+        }
+    </style>
+</head>
+<body class="bg-orange-50 text-gray-800 font-sans antialiased flex flex-col min-h-screen">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-nav transition-all duration-300 shadow-sm" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-water text-brand-orange text-2xl"></i>
+                    <!-- Responsive Text Size -->
+                    <span class="font-bold text-lg md:text-2xl text-deep-green truncate max-w-[280px] md:max-w-none">พาเพลินแพเปียกลำน้ำแม่สรวย</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#story" class="text-gray-600 hover:text-brand-orange transition font-medium">เรื่องราวของเรา</a>
+                    <a href="#atmosphere" class="text-gray-600 hover:text-brand-orange transition font-medium">บรรยากาศ</a>
+                    <a href="#packages" class="text-gray-600 hover:text-brand-orange transition font-medium">แพ็คเกจ</a>
+                    <a href="#booking" class="bg-brand-orange text-white px-6 py-2 rounded-full hover:bg-orange-600 transition shadow-lg transform hover:-translate-y-0.5">จองทันที</a>
+                </div>
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-600 focus:outline-none p-2 rounded-md hover:bg-gray-100" aria-label="Open menu">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu (Improved RWD) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 shadow-xl absolute w-full left-0 top-20 z-40">
+            <div class="px-4 py-4 space-y-3">
+                <a href="#story" class="block px-3 py-2 rounded-lg text-gray-600 hover:text-brand-orange hover:bg-orange-50 font-medium transition">เรื่องราวของเรา</a>
+                <a href="#atmosphere" class="block px-3 py-2 rounded-lg text-gray-600 hover:text-brand-orange hover:bg-orange-50 font-medium transition">บรรยากาศ</a>
+                <a href="#packages" class="block px-3 py-2 rounded-lg text-gray-600 hover:text-brand-orange hover:bg-orange-50 font-medium transition">แพ็คเกจ</a>
+                <a href="#booking" class="block px-3 py-3 mt-2 rounded-xl bg-brand-orange text-white text-center font-bold shadow-md active:scale-95 transition">จองทันที</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section (Video Background Supported) -->
+    <header class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <!-- Video Element with Poster Image -->
+            <video autoplay muted loop playsinline 
+                   class="w-full h-full object-cover"
+                   poster="https://images.unsplash.com/photo-1501785888041-af3ef285b470?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80">
+                <!-- ใส่ลิงก์วิดีโอของคุณตรงนี้ (แนะนำไฟล์ .mp4) -->
+                <!-- ตัวอย่างลิงก์วิดีโอชั่วคราว (River Flowing) -->
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-river-flowing-over-rocks-in-the-forest-1216-large.mp4" type="video/mp4">
+                
+                <!-- Fallback Image (แสดงเมื่อวิดีโอโหลดไม่ได้ หรือบนมือถือโหมดประหยัดพลังงาน) -->
+                <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Mae Suai Dam Lake View" class="w-full h-full object-cover">
+            </video>
+
+            <!-- Gradient Overlay (เพื่อให้ตัวหนังสือชัดเจนขึ้น) -->
+            <div class="absolute inset-0 bg-gradient-to-b from-black/50 via-black/20 to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-4 fade-in-up mt-16 w-full max-w-5xl">
+            <span class="inline-block py-1 px-3 rounded-full bg-orange-600/80 backdrop-blur-md text-white border border-white/30 text-xs md:text-sm mb-4 tracking-wide shadow-lg">
+                <i class="fa-solid fa-location-dot mr-1"></i> เขื่อนแม่สรวย, เชียงราย
+            </span>
+            <!-- Responsive Heading Text -->
+            <h1 class="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-4 md:mb-6 drop-shadow-lg leading-tight">
+                ปล่อยใจไปกับสายน้ำ <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-200 to-white">ท่ามกลางขุนเขา</span>
+            </h1>
+            <p class="text-base sm:text-lg md:text-xl text-white/90 mb-8 md:mb-10 max-w-2xl mx-auto font-light px-4">
+                หลีกหนีความวุ่นวาย มาสัมผัสความเงียบสงบ ล่องแพส่วนตัว ทานอาหารอร่อย และดื่มด่ำกับธรรมชาติ
+            </p>
+            <a href="#booking" class="group inline-flex items-center bg-white text-brand-orange font-bold py-3 px-6 md:py-4 md:px-8 rounded-full shadow-2xl hover:shadow-orange-500/50 transition transform hover:-translate-y-1 text-sm md:text-base">
+                เริ่มต้นการจอง
+                <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- Story Section (RWD Padding) -->
+    <section id="story" class="py-12 md:py-20 bg-orange-50/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row items-center gap-10 lg:gap-16">
+                <div class="lg:w-1/2 relative w-full">
+                    <div class="absolute -top-4 -left-4 w-24 h-24 bg-brand-orange/20 rounded-full blur-2xl"></div>
+                    <!-- Responsive Image Height -->
+                    <img src="https://images.unsplash.com/photo-1596423736735-3b915664878a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Relaxing on raft" class="rounded-3xl shadow-2xl relative z-10 transform md:-rotate-2 hover:rotate-0 transition duration-500 w-full object-cover h-64 sm:h-80 md:h-[500px]">
+                    
+                    <!-- Responsive Badge -->
+                    <div class="absolute -bottom-4 right-4 md:-bottom-6 md:-right-6 bg-white p-3 md:p-6 rounded-2xl shadow-xl z-20 flex items-center gap-3 md:gap-4 border border-gray-100">
+                        <div class="bg-green-100 p-2 md:p-3 rounded-full text-green-600">
+                            <i class="fa-solid fa-seedling text-lg md:text-2xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500">บรรยากาศ</p>
+                            <p class="font-bold text-gray-800 text-sm md:text-base">ธรรมชาติ 100%</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:w-1/2 space-y-6">
+                    <h2 class="text-brand-orange font-semibold tracking-wide uppercase text-sm md:text-base">เรื่องราวของเรา</h2>
+                    <h3 class="text-2xl md:text-4xl font-bold text-gray-800">ทำไมต้องมาล่องแพที่แม่สรวย?</h3>
+                    <p class="text-gray-600 leading-relaxed text-base md:text-lg">
+                        เขื่อนแม่สรวย เปรียบเสมือนอัญมณีสีมรกตที่ซ่อนตัวอยู่ท่ามกลางหุบเขาของจังหวัดเชียงราย ที่นี่ไม่ใช่แค่สถานที่ท่องเที่ยว แต่คือ "ที่พักใจ"
+                    </p>
+                    <p class="text-gray-600 leading-relaxed text-sm md:text-base">
+                        เราให้บริการล่องแพแบบส่วนตัว ที่ให้คุณได้ใช้เวลากับครอบครัวและเพื่อนฝูงอย่างแท้จริง สายน้ำเย็นฉ่ำ อาหารพื้นเมืองรสเด็ด และสายลมที่พัดผ่าน จะทำให้คุณลืมความเหนื่อยล้าไปจนหมดสิ้น
+                    </p>
+                    <ul class="space-y-3 pt-4 text-sm md:text-base">
+                        <li class="flex items-center text-gray-700">
+                            <i class="fa-solid fa-circle-check text-green-500 mr-3"></i> แพสะอาด กว้างขวาง ปลอดภัย
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <i class="fa-solid fa-circle-check text-green-500 mr-3"></i> อาหารอร่อย สดใหม่ ทุกวัน
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <i class="fa-solid fa-circle-check text-green-500 mr-3"></i> วิวพระอาทิตย์ตกที่สวยที่สุด
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services & Features (RWD Padding) -->
+    <section id="packages" class="py-12 md:py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-10 md:mb-16">
+                <h2 class="text-2xl md:text-4xl font-bold text-gray-800 mb-4">บริการและอัตราค่าบริการ</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto text-sm md:text-base">เลือกรูปแบบการพักผ่อนที่เหมาะกับคุณ ไม่ว่าจะมาเป็นคู่ ครอบครัว หรือกลุ่มใหญ่ เราพร้อมดูแล</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 md:gap-8">
+                <!-- Card 1 -->
+                <div class="bg-orange-50 rounded-2xl p-6 md:p-8 hover:shadow-xl transition duration-300 border border-orange-100 group relative">
+                    <div class="w-14 h-14 md:w-16 md:h-16 bg-white rounded-2xl flex items-center justify-center text-brand-orange text-xl md:text-2xl mb-6 group-hover:scale-110 transition shadow-sm">
+                        <i class="fa-solid fa-ship"></i>
+                    </div>
+                    <h3 class="text-lg md:text-xl font-bold text-gray-800 mb-3">บริการล่องแพ</h3>
+                    <div class="space-y-2 mb-6">
+                        <p class="text-gray-700 font-semibold text-sm md:text-base"><span class="text-brand-orange text-lg">600 บาท</span> / เหมา 1-5 ท่าน</p>
+                        <p class="text-gray-700 font-semibold text-sm md:text-base"><span class="text-brand-orange text-lg">120 บาท</span> / ท่าน (6 ท่านขึ้นไป)</p>
+                    </div>
+                    <ul class="text-xs md:text-sm text-gray-500 space-y-2 mb-6">
+                        <li>• ลากแพออกไปกลางเขื่อน</li>
+                        <li>• เล่นน้ำได้ไม่จำกัดเวลา</li>
+                    </ul>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-orange-50 rounded-2xl p-6 md:p-8 hover:shadow-xl transition duration-300 border border-orange-100 group relative overflow-hidden">
+                     <div class="absolute top-0 right-0 bg-brand-orange text-white text-[10px] md:text-xs font-bold px-3 py-1 rounded-bl-lg">แนะนำ</div>
+                    <div class="w-14 h-14 md:w-16 md:h-16 bg-white rounded-2xl flex items-center justify-center text-brand-orange text-xl md:text-2xl mb-6 group-hover:scale-110 transition shadow-sm">
+                        <i class="fa-solid fa-utensils"></i>
+                    </div>
+                    <h3 class="text-lg md:text-xl font-bold text-gray-800 mb-3">ชุดอาหารพื้นเมือง</h3>
+                    <p class="text-gray-500 mb-6 text-sm md:text-base">เซตอาหารเหนือ ลาบ ต้มยำ ปลาทอดสมุนไพรสดๆ จากเขื่อน พร้อมเครื่องดื่มเย็นๆ</p>
+                    <ul class="text-xs md:text-sm text-gray-500 space-y-2 mb-6">
+                        <li>• วัตถุดิบสดใหม่วันต่อวัน</li>
+                        <li>• รสชาติจัดจ้าน ดั้งเดิม</li>
+                    </ul>
+                    <!-- Removed Price Text as requested -->
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-orange-50 rounded-2xl p-6 md:p-8 hover:shadow-xl transition duration-300 border border-orange-100 group">
+                    <div class="w-14 h-14 md:w-16 md:h-16 bg-white rounded-2xl flex items-center justify-center text-brand-orange text-xl md:text-2xl mb-6 group-hover:scale-110 transition shadow-sm">
+                        <i class="fa-solid fa-umbrella-beach"></i>
+                    </div>
+                    <h3 class="text-lg md:text-xl font-bold text-gray-800 mb-3">ซุ้มนั่งริมน้ำ</h3>
+                    <p class="text-gray-500 mb-6 text-sm md:text-base">สำหรับท่านที่ต้องการนั่งพักผ่อนริมฝั่ง ชมวิวเขื่อนชิลๆ โดยระหว่างรอคิวของท่าน</p>
+                    <ul class="text-xs md:text-sm text-gray-500 space-y-2 mb-6">
+                        <li>• นั่งได้ตลอดทั้งวัน</li>
+                        <li>• สั่งอาหารมาทานได้</li>
+                    </ul>
+                    <span class="text-brand-orange font-bold text-base md:text-lg">200 บาท / วัน</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery / Atmosphere -->
+    <section id="atmosphere" class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+             <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-6 md:mb-8 text-center">บรรยากาศที่คุณจะหลงรัก</h2>
+             <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 min-h-[300px] md:h-[500px]">
+                 <div class="col-span-2 md:col-span-2 row-span-2 h-full overflow-hidden rounded-2xl">
+                     <img src="https://i.postimg.cc/280fyqQK/shopee-blog-xa-ha-rx-san-1140x800.jpg" class="w-full h-full object-cover hover:scale-110 transition duration-700 cursor-pointer" alt="บรรยากาศอาหาร">
+                 </div>
+                 <div class="col-span-1 h-full overflow-hidden rounded-2xl">
+                     <img src="https://images.unsplash.com/photo-1594492215842-a89c31438997?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" class="w-full h-full object-cover hover:scale-110 transition duration-700 cursor-pointer" alt="วิวภูเขา">
+                 </div>
+                 <div class="col-span-1 h-full overflow-hidden rounded-2xl">
+                    <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" class="w-full h-full object-cover hover:scale-110 transition duration-700 cursor-pointer" alt="น้ำใส">
+                </div>
+                <div class="col-span-2 h-full overflow-hidden rounded-2xl">
+                    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover hover:scale-110 transition duration-700 cursor-pointer" alt="อาหารไทย">
+                </div>
+             </div>
+        </div>
+    </section>
+
+    <!-- Booking Section (Improved Mobile Form) -->
+    <section id="booking" class="py-12 md:py-20 relative bg-orange-100">
+        <div class="absolute top-0 left-0 w-full overflow-hidden leading-none rotate-180">
+            <svg class="relative block w-full h-12" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="fill-white"></path> <!-- Fix: changed fill to white to match section above or orange-50 if preferred, leaving white for now as it transitions from white section -->
+            </svg>
+        </div>
+        <!-- IMPORTANT: The SVG fill above should actually be fill-white because the section above is bg-white. -->
+
+        <div class="max-w-4xl mx-auto px-4 relative z-10">
+            <div class="bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col md:flex-row">
+                <!-- Form Header (Mobile Optimized) -->
+                <div class="md:w-1/3 bg-brand-orange p-6 md:p-8 text-white flex flex-col justify-between relative overflow-hidden">
+                    <div class="relative z-10">
+                        <h2 class="text-2xl md:text-3xl font-bold mb-2">จองล่องแพ</h2>
+                        <p class="text-orange-100 text-sm">กรอกข้อมูลเพื่อให้เราติดต่อกลับยืนยันคิวว่าง</p>
+                    </div>
+                    <div class="relative z-10 mt-6 md:mt-8 space-y-4 text-sm md:text-base">
+                        <div class="flex items-center space-x-3">
+                            <i class="fa-solid fa-phone"></i>
+                            <span>08x-xxx-xxxx</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fa-brands fa-line"></i>
+                            <span>@maesuairaft</span>
+                        </div>
+                    </div>
+                    <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-white/10 rounded-full"></div>
+                </div>
+
+                <!-- Form Side -->
+                <div class="md:w-2/3 p-6 md:p-8 lg:p-12">
+                    <form id="bookingForm" class="space-y-5 md:space-y-6">
+                        <div class="grid md:grid-cols-2 gap-4 md:gap-6">
+                            <!-- Name -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">ชื่อผู้จอง</label>
+                                <input type="text" id="custName" required class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-brand-orange focus:border-transparent transition outline-none" placeholder="เช่น คุณสมชาย">
+                            </div>
+                            <!-- Phone (Thai Standard Validation) -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">เบอร์โทรศัพท์</label>
+                                <input type="tel" 
+                                       id="phoneNumber"
+                                       required 
+                                       maxlength="10" 
+                                       pattern="^0[0-9]{9}$" 
+                                       inputmode="numeric" 
+                                       oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10)" 
+                                       class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-brand-orange focus:border-transparent transition outline-none" 
+                                       placeholder="0xxxxxxxxx"
+                                       title="กรุณากรอกเบอร์โทรศัพท์มือถือ 10 หลัก">
+                                <p class="text-[10px] text-gray-500 mt-1">กรอกเบอร์มือถือ 10 หลัก (เฉพาะตัวเลข)</p>
+                            </div>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-4 md:gap-6">
+                            <!-- Date (iOS Style) -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">วันที่จอง <span class="text-brand-orange text-xs font-normal">(จองล่วงหน้า)</span></label>
+                                <!-- Changed to text input for Flatpickr -->
+                                <input type="text" id="bookingDate" required class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-brand-orange focus:border-transparent transition outline-none bg-white" placeholder="เลือกวันที่...">
+                                <p class="text-xs text-gray-500 mt-1"><i class="fa-regular fa-calendar-check mr-1"></i>แนะนำจองล่วงหน้า 3-5 วัน</p>
+                            </div>
+                            <!-- Guests -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">จำนวนคน</label>
+                                <input type="number" id="guestCount" min="1" required class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-brand-orange focus:border-transparent transition outline-none" placeholder="ระบุจำนวนท่าน" oninput="calculatePrice()">
+                            </div>
+                        </div>
+
+                        <!-- Time Selection (New Beautiful Design) -->
+                        <div class="space-y-4 pt-2">
+                            <label class="block text-base font-bold text-gray-800">เลือกช่วงเวลาที่คุณต้องการ <span class="text-brand-orange">*</span></label>
+                            <!-- Adjusted grid cols to 2 since we removed one option -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <!-- Morning -->
+                                <label class="cursor-pointer group relative">
+                                    <input type="radio" name="time" value="morning" class="peer sr-only" onchange="handleTimeChange()" required>
+                                    <div class="h-full bg-white rounded-2xl border-2 border-gray-100 p-5 flex flex-col items-center justify-center gap-3 transition-all duration-300 hover:border-orange-200 hover:shadow-lg peer-checked:border-brand-orange peer-checked:shadow-orange-100 peer-checked:shadow-xl peer-checked:bg-gradient-to-br peer-checked:from-white peer-checked:to-orange-50">
+                                        <div class="w-14 h-14 rounded-full bg-orange-50 text-orange-500 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform duration-300 peer-checked:bg-brand-orange peer-checked:text-white">
+                                            <i class="fa-regular fa-sun"></i>
+                                        </div>
+                                        <div class="text-center">
+                                            <h3 class="font-bold text-gray-800 text-lg group-hover:text-brand-orange transition-colors">รอบเช้า</h3>
+                                            <p class="text-xs text-gray-500">บรรยากาศสดชื่น</p>
+                                        </div>
+                                        <div class="bg-gray-100 text-gray-600 px-4 py-1.5 rounded-full text-xs md:text-sm font-medium peer-checked:bg-orange-100 peer-checked:text-orange-700">
+                                            09:00 - 12:50
+                                        </div>
+                                        <!-- Checkmark -->
+                                        <div class="absolute top-3 right-3 text-brand-orange opacity-0 transform scale-50 transition-all duration-300 peer-checked:opacity-100 peer-checked:scale-100">
+                                            <i class="fa-solid fa-circle-check text-xl"></i>
+                                        </div>
+                                    </div>
+                                </label>
+                                
+                                <!-- Afternoon -->
+                                <label class="cursor-pointer group relative">
+                                    <input type="radio" name="time" value="afternoon" class="peer sr-only" onchange="handleTimeChange()" required>
+                                    <div class="h-full bg-white rounded-2xl border-2 border-gray-100 p-5 flex flex-col items-center justify-center gap-3 transition-all duration-300 hover:border-orange-200 hover:shadow-lg peer-checked:border-brand-orange peer-checked:shadow-orange-100 peer-checked:shadow-xl peer-checked:bg-gradient-to-br peer-checked:from-white peer-checked:to-orange-50">
+                                        <div class="w-14 h-14 rounded-full bg-orange-50 text-orange-500 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform duration-300 peer-checked:bg-brand-orange peer-checked:text-white">
+                                            <i class="fa-solid fa-cloud-sun"></i>
+                                        </div>
+                                        <div class="text-center">
+                                            <h3 class="font-bold text-gray-800 text-lg group-hover:text-brand-orange transition-colors">รอบบ่าย</h3>
+                                            <p class="text-xs text-gray-500">แดดร่มลมตก</p>
+                                        </div>
+                                        <div class="bg-gray-100 text-gray-600 px-4 py-1.5 rounded-full text-xs md:text-sm font-medium peer-checked:bg-orange-100 peer-checked:text-orange-700">
+                                            13:00 - 17:00
+                                        </div>
+                                        <!-- Checkmark -->
+                                        <div class="absolute top-3 right-3 text-brand-orange opacity-0 transform scale-50 transition-all duration-300 peer-checked:opacity-100 peer-checked:scale-100">
+                                            <i class="fa-solid fa-circle-check text-xl"></i>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                            
+                            <!-- Selected Time Display (Click to Change) -->
+                            <div id="timeDisplayContainer" class="hidden mt-4 animate-fade-in-up">
+                                <label class="block text-sm font-bold text-gray-700 mb-2">เวลาที่เลือก</label>
+                                <div onclick="openTimeModal()" class="w-full bg-white border-2 border-brand-orange/20 rounded-xl px-4 py-3 flex items-center justify-between cursor-pointer hover:border-brand-orange transition shadow-sm group">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-full bg-orange-100 text-brand-orange flex items-center justify-center group-hover:bg-brand-orange group-hover:text-white transition">
+                                            <i class="fa-regular fa-clock text-lg"></i>
+                                        </div>
+                                        <span id="timeDisplayText" class="font-bold text-gray-800 text-lg">--:-- น.</span>
+                                    </div>
+                                    <span class="text-xs text-brand-orange font-medium bg-orange-50 px-3 py-1 rounded-full group-hover:bg-white">
+                                        เปลี่ยนเวลา
+                                    </span>
+                                </div>
+                                <!-- Hidden input to store value for form submission -->
+                                <input type="hidden" id="specificTimeSelect" required>
+                            </div>
+                        </div>
+
+                        <!-- Special Offer -->
+                        <div class="py-2 space-y-3">
+                            <div class="flex items-center space-x-3 p-3 md:p-4 bg-orange-50 border border-orange-100 rounded-xl shadow-sm">
+                                <div class="bg-gradient-to-br from-brand-orange to-red-500 text-white w-10 h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center shadow-md shrink-0">
+                                    <i class="fa-solid fa-music text-lg md:text-xl"></i>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <span class="text-gray-800 font-bold block text-base md:text-lg truncate">ฟรี! ลำโพง</span>
+                                </div>
+                                <span class="bg-green-100 text-green-700 text-[10px] md:text-xs font-bold px-2 md:px-3 py-1 rounded-full border border-green-200 shrink-0">
+                                    FREE
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Price Summary -->
+                        <div class="bg-orange-50 p-4 md:p-6 rounded-2xl border border-orange-100 space-y-4 shadow-inner">
+                            <h4 class="font-bold text-gray-800 flex items-center border-b border-orange-200 pb-2">
+                                <i class="fa-solid fa-calculator mr-2 text-brand-orange"></i> สรุปยอดเงิน
+                            </h4>
+                            <!-- Modified to single column layout -->
+                            <div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-500 uppercase tracking-wider mb-2">ราคาเต็ม</label>
+                                    <div class="relative">
+                                        <input type="text" id="totalPrice" readonly class="w-full bg-white pl-4 pr-16 py-3 rounded-xl border border-orange-200 text-gray-800 font-bold text-2xl text-right shadow-sm" value="0">
+                                        <span class="absolute right-4 top-4 text-gray-400 text-sm font-normal">บาท</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Payment & Conditions Section (Formal & Informative) -->
+                        <div class="bg-white border border-gray-200 rounded-2xl p-5 md:p-6 shadow-sm space-y-6">
+                            <h4 class="font-bold text-gray-800 flex items-center text-lg pb-2 border-b border-gray-100">
+                                <i class="fa-solid fa-credit-card mr-2 text-brand-orange"></i> ช่องทางการชำระเงิน
+                            </h4>
+
+                            <!-- Payment Conditions Info Box -->
+                            <div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-lg shadow-sm">
+                                <h5 class="text-blue-800 font-bold text-sm mb-2"><i class="fa-solid fa-circle-info mr-1"></i> เงื่อนไขการชำระค่าบริการ</h5>
+                                <p class="text-sm text-gray-700 leading-relaxed mb-2">
+                                    เพื่ออำนวยความสะดวกแก่ผู้ใช้บริการ ท่านสามารถเลือกวิธีการชำระเงินได้ 2 ช่องทาง ดังนี้:
+                                </p>
+                                <ul class="list-disc list-inside text-sm text-gray-600 space-y-1 ml-1">
+                                    <li><span class="font-semibold text-gray-800">โอนชำระล่วงหน้า:</span> เพื่อยืนยันสิทธิ์การจองทันทีและลดระยะเวลาในขั้นตอนการลงทะเบียน (กรุณาแนบหลักฐานการโอนเงินด้านล่าง)</li>
+                                    <li><span class="font-semibold text-gray-800">ชำระ ณ จุดให้บริการ:</span> ท่านสามารถชำระด้วยเงินสดหรือสแกนจ่ายคิวอาร์โค้ดได้ที่เคาน์เตอร์บริการในวันที่เข้าใช้บริการ</li>
+                                </ul>
+                            </div>
+
+                            <div class="flex flex-col md:flex-row gap-6 items-start pt-2">
+                                <!-- QR Display (Responsive Size) -->
+                                <div class="bg-white p-3 rounded-xl border border-gray-200 shadow-sm shrink-0 w-full md:w-auto flex flex-col items-center">
+                                    <div class="relative group">
+                                        <img src="https://i.postimg.cc/YS8ZSTBt/ea829fa9-9e54-49d2-a2e3-1f493300ef9e.jpg" alt="Payment QR Code" class="w-full max-w-[180px] h-auto object-contain transition-transform transform group-hover:scale-105">
+                                        <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-5 transition-all rounded-lg"></div>
+                                    </div>
+                                    <p class="text-xs text-center mt-2 text-gray-500 font-medium bg-gray-100 px-2 py-1 rounded-full w-full">สแกนเพื่อโอนเงิน</p>
+                                </div>
+                                
+                                <!-- Bank Details & Upload -->
+                                <div class="flex-1 w-full space-y-5">
+                                    <div class="space-y-3">
+                                        <div class="flex items-center">
+                                            <div class="w-8 h-8 rounded-full bg-green-500 flex items-center justify-center text-white mr-3 shadow-sm text-xs font-bold">KB</div>
+                                            <div>
+                                                <p class="font-bold text-gray-800 text-base">ธนาคารกสิกรไทย</p>
+                                            </div>
+                                        </div>
+                                        <div class="bg-gray-50 rounded-lg p-3 border border-gray-100 space-y-1">
+                                            <div class="flex justify-between text-sm">
+                                                <span class="text-gray-500">ชื่อบัญชี:</span>
+                                                <span class="font-bold text-gray-800 text-right">พาเพลินแพเปียกลำน้ำแม่สรวย</span>
+                                            </div>
+                                            <div class="flex justify-between text-sm items-center">
+                                                <span class="text-gray-500">เลขที่บัญชี:</span>
+                                                <span class="font-bold text-brand-orange text-lg tracking-wider">012-3-45678-9</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                                            แนบหลักฐานการโอนเงิน <span class="text-gray-400 font-normal">(เฉพาะกรณีโอนล่วงหน้า)</span>
+                                        </label>
+                                        <div class="relative group">
+                                            <!-- Added ID 'slipUpload' for accessing the file input -->
+                                            <input type="file" id="slipUpload" accept="image/*" class="block w-full text-sm text-slate-500
+                                              file:mr-4 file:py-2.5 file:px-4
+                                              file:rounded-full file:border-0
+                                              file:text-sm file:font-semibold
+                                              file:bg-orange-50 file:text-brand-orange
+                                              file:cursor-pointer group-hover:file:bg-orange-100
+                                              border border-gray-300 rounded-xl cursor-pointer bg-white focus:outline-none focus:ring-2 focus:ring-brand-orange focus:border-transparent transition-all
+                                            "/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" id="submitBtn" class="w-full bg-accent text-white font-bold py-3 md:py-4 rounded-xl hover:bg-orange-700 transition shadow-lg transform hover:-translate-y-1 text-base md:text-lg flex justify-center items-center">
+                            <span id="btnText">ยืนยันการจองแพ</span>
+                            <i id="btnIcon" class="fa-solid fa-arrow-right ml-2"></i>
+                            <div id="btnLoader" class="hidden w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin ml-2"></div>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (RWD Grid) -->
+    <footer class="bg-gray-900 text-white pt-10 md:pt-12 pb-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center md:text-left">
+                    <h3 class="text-lg md:text-xl font-bold mb-4 flex items-center justify-center md:justify-start">
+                        <i class="fa-solid fa-water mr-2 text-brand-orange"></i> พาเพลินแพเปียกลำน้ำแม่สรวย
+                    </h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        บริการล่องแพเขื่อนแม่สรวย ครบวงจร อาหารอร่อย บรรยากาศดี
+                    </p>
+                </div>
+                <div class="text-center md:text-left">
+                    <h3 class="text-lg font-bold mb-4">ติดต่อเรา</h3>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><i class="fa-solid fa-phone mr-2"></i> 08x-xxx-xxxx (คุณเอ)</li>
+                        <li><i class="fa-brands fa-line mr-2"></i> @maesuairaft</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-4 text-center md:text-left">แผนที่</h3>
+                    <div class="bg-gray-800 h-40 rounded-lg overflow-hidden shadow-lg border border-gray-700 relative group">
+                        <iframe 
+                            src="https://maps.google.com/maps?q=19.679282,99.53912&hl=th&z=15&output=embed" 
+                            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" class="transition duration-500 saturate-125">
+                        </iframe>
+                    </div>
+                    <a href="https://www.google.com/maps/place/19%C2%B040'45.4%22N+99%C2%B032'20.8%22E/@19.679282,99.5384749,17z" target="_blank" class="text-xs text-brand-orange mt-2 hover:text-orange-400 block text-right">
+                        <i class="fa-solid fa-location-arrow mr-1"></i> เปิดใน Google Maps
+                    </a>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 md:mt-10 pt-6 flex flex-col md:flex-row justify-between items-center text-sm text-gray-500 gap-4">
+                <div class="text-center md:text-left">
+                    &copy; 2024 พาเพลินแพเปียกลำน้ำแม่สรวย
+                </div>
+                <div class="flex space-x-6">
+                    <!-- Update footer link to open modal -->
+                    <a href="#" onclick="openPDPA(event)" class="hover:text-brand-orange transition-colors">นโยบายความเป็นส่วนตัว</a>
+                    <a href="#" onclick="openTerms(event)" class="hover:text-brand-orange transition-colors">ข้อกำหนดและเงื่อนไข</a>
+                    <!-- New Cancel Booking Link -->
+                    <a href="#" onclick="openCancelModal(event)" class="text-red-400 hover:text-red-300 transition-colors">แจ้งยกเลิกการจอง</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Terms & Conditions Modal (NEW) -->
+    <div id="termsModal" class="fixed inset-0 z-[70] hidden flex items-center justify-center bg-black/60 backdrop-blur-sm opacity-0 transition-opacity duration-300 px-4">
+        <div class="bg-white rounded-2xl w-full max-w-2xl max-h-[80vh] flex flex-col shadow-2xl transform scale-95 transition-transform duration-300" id="termsModalContent">
+            <!-- Header -->
+            <div class="flex justify-between items-center p-6 border-b border-gray-100">
+                <h3 class="text-xl font-bold text-gray-800 flex items-center">
+                    <i class="fa-solid fa-file-contract text-brand-orange mr-2"></i> ข้อกำหนดและเงื่อนไข
+                </h3>
+                <button onclick="closeTermsModal()" class="text-gray-400 hover:text-gray-600 transition rounded-full p-1 hover:bg-gray-100">
+                    <i class="fa-solid fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <!-- Scrollable Content -->
+            <div class="p-6 overflow-y-auto custom-scrollbar text-gray-600 text-sm leading-relaxed space-y-4">
+                <h4 class="font-bold text-gray-800 text-base">1. การจองและการชำระเงิน</h4>
+                <ul class="list-disc list-inside ml-2 space-y-1">
+                    <li>การจองจะสมบูรณ์เมื่อมีการโอนชำระเงินมัดจำ (หากมี) หรือได้รับการยืนยันจากเจ้าหน้าที่แล้วเท่านั้น</li>
+                    <li>กรุณาชำระค่าบริการส่วนที่เหลือ ณ จุดให้บริการก่อนลงแพ</li>
+                </ul>
+
+                <h4 class="font-bold text-gray-800 text-base mt-4">2. การเปลี่ยนแปลงและยกเลิก</h4>
+                <ul class="list-disc list-inside ml-2 space-y-1">
+                    <li>หากต้องการเปลี่ยนแปลงวันหรือเวลา กรุณาแจ้งล่วงหน้าอย่างน้อย 3 วัน</li>
+                    <li>การยกเลิกก่อนวันเข้าใช้บริการ 3 วัน จะได้รับเงินมัดจำคืนเต็มจำนวน</li>
+                    <li>การยกเลิกน้อยกว่า 3 วัน หรือไม่มาแสดงตัว (No-show) ขอสงวนสิทธิ์ไม่คืนเงินมัดจำ</li>
+                </ul>
+
+                <h4 class="font-bold text-gray-800 text-base mt-4">3. กฎระเบียบความปลอดภัย</h4>
+                <ul class="list-disc list-inside ml-2 space-y-1">
+                    <li>ผู้ใช้บริการทุกคนต้องสวมเสื้อชูชีพตลอดเวลาที่ลงเล่นน้ำ</li>
+                    <li>ห้ามนำสิ่งเสพติดและอาวุธทุกชนิดเข้ามาในบริเวณแพ</li>
+                    <li>เด็กเล็กและผู้สูงอายุต้องอยู่ในความดูแลของผู้ปกครองอย่างใกล้ชิด</li>
+                    <li>ปฏิบัติตามคำแนะนำของเจ้าหน้าที่ดูแลแพอย่างเคร่งครัด</li>
+                </ul>
+
+                <h4 class="font-bold text-gray-800 text-base mt-4">4. ทรัพย์สินและความเสียหาย</h4>
+                <ul class="list-disc list-inside ml-2 space-y-1">
+                    <li>ทางแพไม่รับผิดชอบต่อการสูญหายหรือเสียหายของทรัพย์สินมีค่าส่วนตัว</li>
+                    <li>หากอุปกรณ์ของทางแพเสียหายจากการใช้งานที่ไม่ถูกวิธี ผู้ใช้บริการต้องรับผิดชอบตามมูลค่าจริง</li>
+                </ul>
+            </div>
+
+            <!-- Footer -->
+            <div class="p-6 border-t border-gray-100 bg-gray-50 rounded-b-2xl flex justify-end">
+                <button onclick="closeTermsModal()" class="bg-brand-orange text-white px-6 py-2 rounded-lg font-bold hover:bg-orange-600 transition shadow-sm">
+                    รับทราบ
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PDPA Banner -->
+    <div id="pdpaBanner" class="fixed bottom-0 left-0 w-full bg-white border-t-4 border-brand-orange shadow-2xl p-6 z-50 hidden transform transition-transform duration-500 translate-y-full">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="text-sm text-gray-600">
+                <h4 class="font-bold text-gray-800 text-lg mb-1"><i class="fa-solid fa-shield-halved text-brand-orange mr-2"></i>นโยบายความเป็นส่วนตัว (PDPA)</h4>
+                <p>เว็บไซต์นี้ใช้คุกกี้และเก็บรวบรวมข้อมูลส่วนบุคคลของท่าน (ชื่อ, เบอร์โทรศัพท์, หลักฐานการโอนเงิน) เพื่อประโยชน์ในการจองแพและให้บริการเท่านั้น ข้อมูลของท่านจะถูกเก็บรักษาเป็นความลับตามพระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล</p>
+                <!-- Update banner link to open modal -->
+                <a href="#" onclick="openPDPA(event)" class="text-brand-orange hover:underline text-xs mt-1 inline-block">อ่านนโยบายความเป็นส่วนตัวฉบับเต็ม</a>
+            </div>
+            <div class="flex gap-3 shrink-0">
+                <button onclick="acceptPDPA()" class="bg-brand-orange text-white px-6 py-2 rounded-lg font-bold hover:bg-orange-600 transition shadow-md">ยอมรับทั้งหมด</button>
+                <button onclick="rejectPDPA()" class="text-gray-500 hover:text-gray-700 px-4 py-2 text-sm">ปฏิเสธ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PDPA Full Policy Modal -->
+    <div id="pdpaModal" class="fixed inset-0 z-[70] hidden flex items-center justify-center bg-black/60 backdrop-blur-sm opacity-0 transition-opacity duration-300 px-4">
+        <div class="bg-white rounded-2xl w-full max-w-2xl max-h-[80vh] flex flex-col shadow-2xl transform scale-95 transition-transform duration-300" id="pdpaModalContent">
+            <!-- Header -->
+            <div class="flex justify-between items-center p-6 border-b border-gray-100">
+                <h3 class="text-xl font-bold text-gray-800 flex items-center">
+                    <i class="fa-solid fa-file-shield text-brand-orange mr-2"></i> นโยบายความเป็นส่วนตัว
+                </h3>
+                <button onclick="closePDPAModal()" class="text-gray-400 hover:text-gray-600 transition rounded-full p-1 hover:bg-gray-100">
+                    <i class="fa-solid fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <!-- Scrollable Content -->
+            <div class="p-6 overflow-y-auto custom-scrollbar text-gray-600 text-sm leading-relaxed space-y-4">
+                <p><strong>พาเพลินแพเปียกลำน้ำแม่สรวย</strong> ("เรา") ตระหนักถึงความสำคัญของการคุ้มครองข้อมูลส่วนบุคคลของท่าน นโยบายความเป็นส่วนตัวฉบับนี้อธิบายถึงวิธีการที่เราเก็บรวบรวม ใช้ และเปิดเผยข้อมูลส่วนบุคคลของท่าน เมื่อท่านใช้บริการจองแพผ่านเว็บไซต์ของเรา</p>
+
+                <h4 class="font-bold text-gray-800 text-base mt-4">1. ข้อมูลที่เราเก็บรวบรวม</h4>
+                <p>เราเก็บรวบรวมข้อมูลที่ท่านให้ไว้โดยตรงผ่านแบบฟอร์มการจอง ได้แก่:</p>
+                <ul class="list-disc list-inside ml-2 space-y-1">
+                    <li>ชื่อและนามสกุล</li>
+                    <li>เบอร์โทรศัพท์</li>
+                    <li>ข้อมูลการจอง (วันที่, เวลา, จำนวนคน)</li>
+                    <li>หลักฐานการชำระเงิน (สลิปโอนเงิน)</li>
+                </ul>
+
+                <h4 class="font-bold text-gray-800 text-base mt-4">2. วัตถุประสงค์การใช้ข้อมูล</h4>
+                <p>เราใช้ข้อมูลของท่านเพื่อ:</p>
+                <ul class="list-disc list-inside ml-2 space-y-1">
+                    <li>ยืนยันการจองคิวและติดต่อประสานงานเกี่ยวกับการให้บริการ</li>
+                    <li>ตรวจสอบการชำระเงิน</li>
+                    <li>ปรับปรุงคุณภาพการให้บริการ</li>
+                </ul>
+
+                <h4 class="font-bold text-gray-800 text-base mt-4">3. การเก็บรักษาและเปิดเผยข้อมูล</h4>
+                <p>ข้อมูลของท่านจะถูกเก็บรักษาไว้อย่างปลอดภัยในระบบฐานข้อมูลของเรา และจะไม่ถูกเปิดเผยต่อบุคคลภายนอก ยกเว้นกรณีที่กฎหมายกำหนด หรือได้รับความยินยอมจากท่าน</p>
+
+                <h4 class="font-bold text-gray-800 text-base mt-4">4. สิทธิของเจ้าของข้อมูล</h4>
+                <p>ท่านมีสิทธิในการขอเข้าถึง แก้ไข หรือลบข้อมูลส่วนบุคคลของท่านออกจากระบบของเราได้ตลอดเวลา โดยติดต่อเราผ่านช่องทางที่ระบุไว้ในเว็บไซต์</p>
+
+                <h4 class="font-bold text-gray-800 text-base mt-4">5. การติดต่อ</h4>
+                <p>หากท่านมีข้อสงสัยเกี่ยวกับนโยบายความเป็นส่วนตัวนี้ สามารถติดต่อเราได้ที่เบอร์โทรศัพท์หรือ Line Official ที่ระบุไว้ในส่วน "ติดต่อเรา"</p>
+            </div>
+
+            <!-- Footer -->
+            <div class="p-6 border-t border-gray-100 bg-gray-50 rounded-b-2xl flex justify-end">
+                <button onclick="closePDPAModal()" class="bg-brand-orange text-white px-6 py-2 rounded-lg font-bold hover:bg-orange-600 transition shadow-sm">
+                    รับทราบ
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="fixed inset-0 z-[60] hidden flex items-center justify-center bg-black/50 backdrop-blur-sm opacity-0 transition-opacity duration-300 px-4">
+        <div class="bg-white rounded-2xl p-6 md:p-8 max-w-sm w-full text-center transform scale-90 transition-transform duration-300 relative" id="modalContent">
+            <!-- Decorative close button -->
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition">
+                <i class="fa-solid fa-times text-xl"></i>
+            </button>
+
+            <div class="w-16 h-16 md:w-20 md:h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-5 text-green-500 text-3xl md:text-4xl shadow-md">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h3 class="text-xl md:text-2xl font-bold text-gray-800 mb-2">บันทึกข้อมูลสำเร็จ!</h3>
+            <p class="text-sm md:text-base text-gray-600 mb-6">ข้อมูลการจองถูกบันทึกลงระบบเรียบร้อยแล้ว<br>เจ้าหน้าที่จะติดต่อกลับเพื่อยืนยันคิวภายใน 15 นาทีครับ</p>
+            
+            <!-- Close Button -->
+            <button onclick="closeModal()" class="w-full bg-brand-orange text-white font-bold py-3 rounded-xl hover:bg-orange-600 transition shadow-lg flex items-center justify-center gap-2 mb-3 transform hover:-translate-y-0.5">
+                <span>ตกลง (รับทราบ)</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Cancel Modal -->
+    <div id="cancelModal" class="fixed inset-0 z-[70] hidden flex items-center justify-center bg-black/60 backdrop-blur-sm opacity-0 transition-opacity duration-300 px-4">
+        <div class="bg-white rounded-2xl w-full max-w-md p-6 relative shadow-2xl transform scale-95 transition-transform duration-300" id="cancelModalContent">
+            <button onclick="closeCancelModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition">
+                <i class="fa-solid fa-times text-xl"></i>
+            </button>
+            
+            <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                <i class="fa-solid fa-circle-exclamation text-red-500 mr-2"></i> แจ้งยกเลิกการจอง
+            </h3>
+            <p class="text-sm text-gray-600 mb-4">กรุณากรอกข้อมูลเพื่อแจ้งความประสงค์ขอยกเลิกการจอง เจ้าหน้าที่จะตรวจสอบและดำเนินการให้โดยเร็วที่สุด</p>
+            
+            <form id="cancelForm" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">ชื่อที่ใช้จอง</label>
+                    <input type="text" id="cancelName" required class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-red-500 focus:border-transparent outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">เบอร์โทรศัพท์</label>
+                    <input type="tel" id="cancelPhone" required maxlength="10" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-red-500 focus:border-transparent outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">เหตุผลที่ยกเลิก</label>
+                    <select id="cancelReason" required onchange="checkCancelReason()" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-red-500 focus:border-transparent outline-none bg-white text-gray-700 appearance-none cursor-pointer">
+                        <option value="" disabled selected>-- กรุณาเลือกเหตุผล --</option>
+                        <option value="ติดธุระด่วน / เปลี่ยนแผนการเดินทาง">ติดธุระด่วน / เปลี่ยนแผนการเดินทาง</option>
+                        <option value="ไม่สะดวกเดินทาง / เจ็บป่วย">ไม่สะดวกเดินทาง / เจ็บป่วย</option>
+                        <option value="จำนวนสมาชิกเปลี่ยนแปลง">จำนวนสมาชิกเปลี่ยนแปลง</option>
+                        <option value="สภาพอากาศไม่เอื้ออำนวย">สภาพอากาศไม่เอื้ออำนวย</option>
+                        <option value="จองผิดวัน / เวลา">จองผิดวัน / เวลา</option>
+                        <option value="อื่นๆ">อื่นๆ (โปรดระบุ)</option>
+                    </select>
+                    <!-- Input for 'Other' reason, hidden by default -->
+                    <input type="text" id="cancelReasonOther" class="w-full px-4 py-2 mt-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-red-500 focus:border-transparent outline-none hidden" placeholder="โปรดระบุสาเหตุเพิ่มเติม...">
+                </div>
+                <button type="submit" class="w-full bg-red-500 text-white font-bold py-2 rounded-lg hover:bg-red-600 transition">ส่งคำร้องขอยกเลิก</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Cancel Success Modal (NEW) -->
+    <div id="cancelSuccessModal" class="fixed inset-0 z-[80] hidden flex items-center justify-center bg-black/50 backdrop-blur-sm opacity-0 transition-opacity duration-300 px-4">
+        <div class="bg-white rounded-2xl p-6 md:p-8 max-w-sm w-full text-center transform scale-90 transition-transform duration-300 relative" id="cancelSuccessModalContent">
+            <button onclick="closeCancelSuccessModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition">
+                <i class="fa-solid fa-times text-xl"></i>
+            </button>
+
+            <div class="w-16 h-16 md:w-20 md:h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-5 text-green-500 text-3xl md:text-4xl shadow-md">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h3 class="text-xl md:text-2xl font-bold text-gray-800 mb-2">คำร้องขอยกเลิกเรียบร้อยแล้ว</h3>
+            <p class="text-sm md:text-base text-gray-600 mb-6">เจ้าหน้าที่จะติดต่อกลับเพื่อดำเนินการต่อไปครับ</p>
+            
+            <button onclick="closeCancelSuccessModal()" class="w-full bg-brand-orange text-white font-bold py-3 rounded-xl hover:bg-orange-600 transition shadow-lg flex items-center justify-center gap-2 mb-3 transform hover:-translate-y-0.5">
+                <span>ตกลง (รับทราบ)</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Time Selection Modal (NEW - Popup Style) -->
+    <div id="timeModal" class="fixed inset-0 z-[70] hidden flex items-center justify-center bg-black/60 backdrop-blur-sm opacity-0 transition-opacity duration-300 px-4">
+        <div class="bg-white rounded-2xl w-full max-w-sm p-6 relative shadow-2xl transform scale-95 transition-transform duration-300" id="timeModalContent">
+            <button type="button" onclick="closeTimeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition">
+                <i class="fa-solid fa-times text-xl"></i>
+            </button>
+            
+            <h3 class="text-xl font-bold text-gray-800 mb-1 flex items-center">
+                <i class="fa-regular fa-clock text-brand-orange mr-2"></i> ระบุเวลาเริ่มล่องแพ
+            </h3>
+            <p class="text-sm text-gray-500 mb-6">กรุณาเลือกเวลาที่คุณต้องการเริ่มกิจกรรม</p>
+            
+            <div class="space-y-4">
+                <div class="relative">
+                    <select id="modalTimeSelect" class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-brand-orange focus:ring-4 focus:ring-orange-100 outline-none text-gray-800 bg-white appearance-none cursor-pointer font-bold text-lg text-center shadow-sm">
+                        <!-- Options populated by JS -->
+                    </select>
+                    <div class="absolute inset-y-0 right-4 flex items-center pointer-events-none text-gray-400">
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                </div>
+                
+                <button type="button" onclick="confirmTime()" class="w-full bg-brand-orange text-white font-bold py-3 rounded-xl hover:bg-orange-600 transition shadow-lg transform hover:-translate-y-0.5">
+                    ยืนยันเวลา
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Logic Script (Module) -->
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
+        import { getAuth, signInAnonymously } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
+        import { getFirestore, collection, addDoc, serverTimestamp, query, where, getDocs } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
+
+        // --- Configuration ---
+        // 1. Google Sheets Config (User to fill this)
+        // 🟢 ใส่ลิงก์ Web App URL ที่ได้จากการ Deploy Google Apps Script ตรงนี้
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzo2KUaw1xSoM5hVM8gZcZ-qae3DG51M06mf2Q1Pv2kRLoEKgZPp8axHgMDs5mMPv3IEg/exec"; 
+        // ตัวอย่าง: "https://script.google.com/macros/s/AKfycbx.../exec"
+
+        // --- Firebase Init (Try-Catch to prevent crash in local environment) ---
+        let firestoreDb;
+        let appId = 'default-app-id';
+        let isFirebaseAvailable = false;
+
+        try {
+            if (typeof __firebase_config !== 'undefined') {
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                const auth = getAuth(app);
+                firestoreDb = getFirestore(app);
+                appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+
+                signInAnonymously(auth).then(() => {
+                    console.log("Database connected successfully");
+                    isFirebaseAvailable = true;
+                    // Re-run time check when DB is ready to apply capacity limits
+                    if(window.handleTimeChange) window.handleTimeChange();
+                }).catch((error) => {
+                    console.error("Auth failed", error);
+                });
+            } else {
+                console.warn("Firebase config missing - Running in UI-only mode");
+            }
+        } catch (e) {
+            console.warn("Firebase init skipped:", e);
+        }
+
+        // --- Availability Logic (Async) ---
+        async function getBookedCounts(dateStr) {
+            if (!firestoreDb || !isFirebaseAvailable) return {};
+            
+            try {
+                const bookingsRef = collection(firestoreDb, 'artifacts', appId, 'public', 'data', 'bookings');
+                const q = query(bookingsRef, where("date", "==", dateStr));
+                const snapshot = await getDocs(q);
+                
+                const counts = {};
+                snapshot.forEach(doc => {
+                    const data = doc.data();
+                    if (data.time) {
+                        // Normalize time string (remove " น." if stored)
+                        const t = data.time.replace(' น.', '').trim();
+                        counts[t] = (counts[t] || 0) + 1;
+                    }
+                });
+                return counts;
+            } catch (e) {
+                console.warn("Availability check failed:", e);
+                return {};
+            }
+        }
+
+        // Define functions globally
+        window.handleTimeChange = async function() {
+            const timeRadios = document.getElementsByName('time');
+            let selectedRound = null;
+            
+            for (const radio of timeRadios) {
+                if (radio.checked) {
+                    selectedRound = radio.value;
+                    break;
+                }
+            }
+
+            if (!selectedRound) return;
+
+            // Show Loading in Modal
+            const modalSelect = document.getElementById('modalTimeSelect');
+            modalSelect.innerHTML = '<option>กำลังตรวจสอบเวลา...</option>';
+            modalSelect.disabled = true;
+
+            // Open Modal Immediately
+            window.openTimeModal();
+
+            // Fetch Data
+            const dateInput = document.getElementById('bookingDate');
+            const selectedDateStr = dateInput.value; 
+            const bookedCounts = await getBookedCounts(selectedDateStr);
+            
+            // Logic for Time Slots
+            const now = new Date();
+            const localDate = new Date(now.getTime() - (now.getTimezoneOffset() * 60000)).toISOString().split('T')[0];
+            const isToday = (selectedDateStr === localDate);
+
+            modalSelect.innerHTML = ''; // Clear loading
+            let availableCount = 0;
+
+            const addSlot = (timeStr) => {
+                if (isToday) {
+                    const [h, m] = timeStr.split(':').map(Number);
+                    if (now.getHours() > h || (now.getHours() === h && now.getMinutes() >= m)) return;
+                }
+                const booked = bookedCounts[timeStr] || 0;
+                if (booked >= 4) return;
+
+                const option = document.createElement('option');
+                option.value = timeStr;
+                option.text = `${timeStr} น. ${booked > 0 ? `(เหลือ ${4-booked})` : ''}`;
+                modalSelect.appendChild(option);
+                availableCount++;
+            };
+
+            if (selectedRound === 'morning') {
+                for (let h = 9; h < 13; h++) {
+                    for (let m = 0; m < 60; m += 10) {
+                        if (h === 12 && m > 50) break;
+                        addSlot(`${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`);
+                    }
+                }
+            } else {
+                for (let h = 13; h < 17; h++) {
+                    for (let m = 0; m < 60; m += 10) {
+                        addSlot(`${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`);
+                    }
+                }
+                addSlot('17:00');
+            }
+
+            if (availableCount === 0) {
+                 const option = document.createElement('option');
+                 option.text = "เต็ม / หมดเวลา";
+                 modalSelect.appendChild(option);
+                 modalSelect.disabled = true;
+            } else {
+                 modalSelect.disabled = false;
+            }
+        }
+
+        // --- Time Modal Logic ---
+        const timeModal = document.getElementById('timeModal');
+        const timeModalContent = document.getElementById('timeModalContent');
+
+        window.openTimeModal = function() {
+            timeModal.classList.remove('hidden');
+            setTimeout(() => {
+                timeModal.classList.remove('opacity-0');
+                timeModalContent.classList.remove('scale-95');
+                timeModalContent.classList.add('scale-100');
+            }, 10);
+        }
+
+        window.closeTimeModal = function() {
+            timeModal.classList.add('opacity-0');
+            timeModalContent.classList.remove('scale-100');
+            timeModalContent.classList.add('scale-95');
+            setTimeout(() => {
+                timeModal.classList.add('hidden');
+            }, 300);
+        }
+
+        window.confirmTime = function() {
+            const modalSelect = document.getElementById('modalTimeSelect');
+            const selectedValue = modalSelect.value;
+            const selectedText = modalSelect.options[modalSelect.selectedIndex].text;
+
+            if (modalSelect.disabled || !selectedValue) {
+                alert("กรุณาเลือกเวลาที่ว่างครับ");
+                return;
+            }
+
+            // Update Main Form
+            document.getElementById('specificTimeSelect').value = selectedValue; // Update hidden input
+            document.getElementById('timeDisplayText').textContent = selectedText;
+            document.getElementById('timeDisplayContainer').classList.remove('hidden');
+
+            window.closeTimeModal();
+            window.calculatePrice();
+        }
+
+        window.calculatePrice = function() {
+            const guestInput = document.getElementById('guestCount');
+            const totalInput = document.getElementById('totalPrice');
+            
+            if (!guestInput || !totalInput) return;
+
+            let guests = parseInt(guestInput.value) || 0;
+            let price = 0;
+
+            if (guests > 0) {
+                if (guests <= 5) { // Updated logic: 1-5 people
+                    price = 600;   // Updated price: 600 THB
+                } else {
+                    price = guests * 120;
+                }
+            }
+            totalInput.value = price.toLocaleString();
+        }
+
+        // --- PDPA Logic ---
+        window.checkPDPA = function() {
+            const consent = localStorage.getItem('pdpa_consent');
+            // Show banner if no consent history found
+            if (!consent) {
+                window.showPDPABanner();
+            }
+        }
+
+        window.showPDPABanner = function() {
+            const banner = document.getElementById('pdpaBanner');
+            if(banner) {
+                banner.classList.remove('hidden');
+                setTimeout(() => {
+                    banner.classList.remove('translate-y-full');
+                }, 100);
+            }
+        }
+
+        window.acceptPDPA = function() {
+            localStorage.setItem('pdpa_consent', 'accepted');
+            window.closePDPA();
+        }
+
+        window.rejectPDPA = function() {
+            localStorage.setItem('pdpa_consent', 'rejected'); // Save rejection status
+            window.closePDPA();
+        }
+
+        window.closePDPA = function() {
+            const banner = document.getElementById('pdpaBanner');
+            if(banner) {
+                banner.classList.add('translate-y-full');
+                setTimeout(() => {
+                    banner.classList.add('hidden');
+                }, 500);
+            }
+        }
+
+        // --- Full Policy Modal Logic ---
+        const pdpaModal = document.getElementById('pdpaModal');
+        const pdpaModalContent = document.getElementById('pdpaModalContent');
+
+        window.openPDPA = function(e) {
+            if(e) e.preventDefault();
+            pdpaModal.classList.remove('hidden');
+            // Slight delay for animation
+            setTimeout(() => {
+                pdpaModal.classList.remove('opacity-0');
+                pdpaModalContent.classList.remove('scale-95');
+                pdpaModalContent.classList.add('scale-100');
+            }, 10);
+        }
+
+        window.closePDPAModal = function() {
+            pdpaModal.classList.add('opacity-0');
+            pdpaModalContent.classList.remove('scale-100');
+            pdpaModalContent.classList.add('scale-95');
+            setTimeout(() => {
+                pdpaModal.classList.add('hidden');
+            }, 300);
+        }
+
+        if(pdpaModal) {
+            pdpaModal.addEventListener('click', (e) => {
+                if (e.target === pdpaModal) window.closePDPAModal();
+            });
+        }
+
+        // --- Terms Modal Logic (NEW) ---
+        const termsModal = document.getElementById('termsModal');
+        const termsModalContent = document.getElementById('termsModalContent');
+
+        window.openTerms = function(e) {
+            if(e) e.preventDefault();
+            termsModal.classList.remove('hidden');
+            setTimeout(() => {
+                termsModal.classList.remove('opacity-0');
+                termsModalContent.classList.remove('scale-95');
+                termsModalContent.classList.add('scale-100');
+            }, 10);
+        }
+
+        window.closeTermsModal = function() {
+            termsModal.classList.add('opacity-0');
+            termsModalContent.classList.remove('scale-100');
+            termsModalContent.classList.add('scale-95');
+            setTimeout(() => {
+                termsModal.classList.add('hidden');
+            }, 300);
+        }
+
+        if(termsModal) {
+            termsModal.addEventListener('click', (e) => {
+                if (e.target === termsModal) window.closeTermsModal();
+            });
+        }
+
+        // --- Cancel Modal Logic ---
+        const cancelModal = document.getElementById('cancelModal');
+        const cancelModalContent = document.getElementById('cancelModalContent');
+
+        window.openCancelModal = function(e) {
+            if(e) e.preventDefault();
+            
+            // --- Auto-fill Logic (New) ---
+            // 1. ดึงข้อมูลจากฟอร์มหลัก
+            const mainName = document.getElementById('custName').value;
+            const mainPhone = document.getElementById('phoneNumber').value;
+            
+            // 2. ตรวจสอบว่ามีการจองค้างไว้ใน session หรือไม่ (ถ้ามีให้ใช้ข้อมูลนั้นก่อน)
+            if (currentBookingData && currentBookingData.name) {
+                document.getElementById('cancelName').value = currentBookingData.name;
+                document.getElementById('cancelPhone').value = currentBookingData.phone;
+            } else {
+                // 3. ถ้าไม่มี ให้ใช้ข้อมูลที่พิมพ์ค้างไว้ในฟอร์มหลัก
+                document.getElementById('cancelName').value = mainName;
+                document.getElementById('cancelPhone').value = mainPhone;
+            }
+            // -----------------------------
+
+            cancelModal.classList.remove('hidden');
+            setTimeout(() => {
+                cancelModal.classList.remove('opacity-0');
+                cancelModalContent.classList.remove('scale-95');
+                cancelModalContent.classList.add('scale-100');
+            }, 10);
+        }
+
+        window.closeCancelModal = function() {
+            cancelModal.classList.add('opacity-0');
+            cancelModalContent.classList.remove('scale-100');
+            cancelModalContent.classList.add('scale-95');
+            setTimeout(() => {
+                cancelModal.classList.add('hidden');
+                document.getElementById('cancelForm').reset();
+                window.checkCancelReason(); // Reset visibility of 'Other' input
+            }, 300);
+        }
+
+        // Logic to show/hide "Other" input field
+        window.checkCancelReason = function() {
+            const select = document.getElementById('cancelReason');
+            const otherInput = document.getElementById('cancelReasonOther');
+            if (select.value === 'อื่นๆ') {
+                otherInput.classList.remove('hidden');
+                otherInput.required = true;
+            } else {
+                otherInput.classList.add('hidden');
+                otherInput.required = false;
+            }
+        }
+        
+        // --- Cancel Success Modal Logic (New) ---
+        const cancelSuccessModal = document.getElementById('cancelSuccessModal');
+        const cancelSuccessModalContent = document.getElementById('cancelSuccessModalContent');
+
+        window.showCancelSuccessModal = function() {
+            cancelSuccessModal.classList.remove('hidden');
+            void cancelSuccessModal.offsetWidth; // Trigger reflow
+            cancelSuccessModal.classList.remove('opacity-0');
+            cancelSuccessModalContent.classList.remove('scale-90');
+            cancelSuccessModalContent.classList.add('scale-100');
+        }
+
+        window.closeCancelSuccessModal = function() {
+            cancelSuccessModal.classList.add('opacity-0');
+            cancelSuccessModalContent.classList.remove('scale-100');
+            cancelSuccessModalContent.classList.add('scale-90');
+            setTimeout(() => {
+                cancelSuccessModal.classList.add('hidden');
+            }, 300);
+        }
+        
+        if (cancelSuccessModal) {
+            cancelSuccessModal.addEventListener('click', (e) => {
+                if (e.target === cancelSuccessModal) window.closeCancelSuccessModal();
+            });
+        }
+
+        // Cancel Form Submission
+        const cancelForm = document.getElementById('cancelForm');
+        if (cancelForm) {
+            cancelForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const name = document.getElementById('cancelName').value;
+                const phone = document.getElementById('cancelPhone').value;
+                
+                // Get Reason
+                let reason = document.getElementById('cancelReason').value;
+                if (reason === 'อื่นๆ') {
+                    const otherReason = document.getElementById('cancelReasonOther').value;
+                    reason = `อื่นๆ: ${otherReason}`;
+                }
+
+                // Prepare Data
+                const cancelData = {
+                    name: `[แจ้งยกเลิก] ${name}`, // Prefix for Sheets visibility
+                    phone: phone,
+                    reason: reason,
+                    date: new Date().toISOString().split('T')[0], // Request date
+                    type: 'cancellation'
+                };
+
+                try {
+                     // 1. Save to Firebase (Optional: new collection)
+                    if (isFirebaseAvailable && firestoreDb) {
+                        await addDoc(collection(firestoreDb, 'artifacts', appId, 'public', 'data', 'cancellation_requests'), {
+                            ...cancelData,
+                            createdAt: serverTimestamp()
+                        });
+                    }
+
+                    // 2. Send to Google Sheets (Reuse existing logic but minimal fields)
+                    if (GOOGLE_SCRIPT_URL) {
+                        // Mock booking fields to fit existing sheet structure
+                        const sheetData = {
+                            name: cancelData.name,
+                            phone: cancelData.phone,
+                            date: cancelData.date, // Date of request
+                            time: "ยกเลิก",
+                            round: reason, // Use round column for reason
+                            guests: "-",
+                            price: "-",
+                            file: null
+                        };
+                        
+                        await fetch(GOOGLE_SCRIPT_URL, {
+                            method: 'POST',
+                            mode: 'no-cors',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(sheetData)
+                        });
+                    }
+
+                    // Success handling: Close form modal -> Show success modal
+                    window.closeCancelModal();
+                    window.showCancelSuccessModal();
+
+                } catch (error) {
+                    console.error("Cancel Error:", error);
+                    alert("เกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง หรือติดต่อเจ้าหน้าที่โดยตรง");
+                }
+            });
+        }
+        
+        // --- Init UI ---
+        const initUI = () => {
+            const fp = flatpickr("#bookingDate", {
+                locale: "th",
+                minDate: "today",
+                dateFormat: "Y-m-d",
+                altInput: true,
+                altFormat: "j F Y",
+                disableMobile: true,
+                theme: "airbnb",
+                onChange: function(selectedDates, dateStr, instance) {
+                    window.handleTimeChange(); // Trigger update when date changes
+                }
+            });
+            
+            // Initial call
+            setTimeout(() => {
+                window.handleTimeChange(); 
+                window.calculatePrice();
+                window.checkPDPA();
+            }, 500);
+        };
+        
+        // Call init immediately
+        initUI();
+
+        // --- Global Functions (Exposed to Window) ---
+        
+        const modal = document.getElementById('successModal');
+        const modalContent = document.getElementById('modalContent');
+        
+        window.closeModal = function() {
+            modal.classList.add('opacity-0');
+            modalContent.classList.remove('scale-100');
+            modalContent.classList.add('scale-90');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                document.getElementById('bookingForm').reset();
+                window.handleTimeChange();
+                window.calculatePrice();
+            }, 300);
+        }
+
+        window.showModal = function() {
+            modal.classList.remove('hidden');
+            void modal.offsetWidth;
+            modal.classList.remove('opacity-0');
+            modalContent.classList.remove('scale-90');
+            modalContent.classList.add('scale-100');
+        }
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) window.closeModal();
+        });
+
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-md');
+            } else {
+                nav.classList.remove('shadow-md');
+            }
+        });
+
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        
+        if(menuBtn && menu) {
+            menuBtn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+            });
+            
+            menu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    menu.classList.add('hidden');
+                });
+            });
+        }
+
+        // --- Submission Handler ---
+        const form = document.getElementById('bookingForm');
+        let currentBookingData = {}; 
+
+        // Function to send data to Google Sheets (Updated to handle Image)
+        const sendToGoogleSheets = async (data) => {
+            if (!GOOGLE_SCRIPT_URL) return; // Skip if no URL provided
+            
+            try {
+                // Using no-cors mode is standard for Google Apps Script Web App
+                await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors', 
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+                console.log("Sent to Google Sheets");
+            } catch (error) {
+                console.error("Google Sheets Error:", error);
+                // We don't block the user flow even if Sheets fails
+            }
+        };
+
+        if(form) {
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                // --- SECURITY CHECK: Check PDPA Consent ---
+                const consent = localStorage.getItem('pdpa_consent');
+                
+                if (consent !== 'accepted') {
+                    // 1. Alert User
+                    alert("⚠️ ขออภัยครับ\n\nท่านจำเป็นต้อง 'ยอมรับ' นโยบายความเป็นส่วนตัวก่อน\nเพื่อให้เราสามารถนำข้อมูล (ชื่อ, เบอร์โทร) ไปใช้ในการจองคิวให้ท่านได้ครับ");
+                    
+                    // 2. Re-open Banner for them to accept
+                    window.showPDPABanner();
+                    
+                    // 3. Stop execution immediately
+                    return; 
+                }
+                // -------------------------------------------
+                
+                const btn = document.getElementById('submitBtn');
+                const btnText = document.getElementById('btnText');
+                const btnIcon = document.getElementById('btnIcon');
+                const btnLoader = document.getElementById('btnLoader');
+
+                btn.disabled = true;
+                btnText.textContent = "กำลังบันทึกข้อมูล...";
+                btnIcon.classList.add('hidden');
+                btnLoader.classList.remove('hidden');
+
+                const name = document.getElementById('custName').value;
+                const phone = document.getElementById('phoneNumber').value;
+                const date = document.getElementById('bookingDate').value;
+                const guests = document.getElementById('guestCount').value;
+                const timeSelect = document.getElementById('specificTimeSelect');
+                const time = timeSelect.value; 
+                const price = document.getElementById('totalPrice').value;
+                
+                let round = 'รอบเช้า';
+                const timeRadios = document.getElementsByName('time');
+                for (const radio of timeRadios) {
+                    if (radio.checked) {
+                        round = (radio.value === 'morning') ? 'รอบเช้า (09:00-12:50)' : 'รอบบ่าย (13:00-17:00)';
+                        break;
+                    }
+                }
+
+                currentBookingData = { name, phone, date, guests, round, time, price };
+
+                // Handle File Upload (Convert to Base64)
+                const fileInput = document.getElementById('slipUpload');
+                const processSubmission = async (fileData = null) => {
+                    if (fileData) {
+                        currentBookingData.file = fileData.base64;
+                        currentBookingData.fileName = fileData.name;
+                        currentBookingData.mimeType = fileData.type;
+                    }
+
+                    try {
+                        const promises = [];
+
+                        // 1. Save to Firebase (Primary Database) - Only if available
+                        if (isFirebaseAvailable && firestoreDb) {
+                            const firebaseData = { ...currentBookingData };
+                            delete firebaseData.file; // Don't send large base64 to Firestore directly
+                            
+                            const firebasePromise = addDoc(collection(firestoreDb, 'artifacts', appId, 'public', 'data', 'bookings'), {
+                                ...firebaseData,
+                                createdAt: serverTimestamp()
+                            });
+                            promises.push(firebasePromise);
+                        }
+
+                        // 2. Save to Google Sheets (With Image)
+                        const sheetPromise = sendToGoogleSheets(currentBookingData);
+                        // We don't push this to promises array to allow "Fire and Forget"
+
+                        // Wait for critical saves (Firebase)
+                        if (promises.length > 0) {
+                            await Promise.allSettled(promises);
+                        } else {
+                            await new Promise(r => setTimeout(r, 1000));
+                        }
+                        
+                        window.showModal();
+
+                    } catch (error) {
+                        console.error("Error saving booking: ", error);
+                        window.showModal();
+                    } finally {
+                        btn.disabled = false;
+                        btnText.textContent = "ยืนยันการจองแพ";
+                        btnIcon.classList.remove('hidden');
+                        btnLoader.classList.add('hidden');
+                    }
+                };
+
+                if (fileInput && fileInput.files.length > 0) {
+                    const file = fileInput.files[0];
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        const base64String = e.target.result.split(',')[1]; // Remove data:image/...;base64,
+                        processSubmission({
+                            base64: base64String,
+                            name: file.name,
+                            type: file.type
+                        });
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    processSubmission();
+                }
+            });
+        }
+    </script>
+</body>
+</html>
